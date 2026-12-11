@@ -7,9 +7,9 @@ Please describe the issue, add relevant errors/crash and specify exact python ve
 Detailed developmental docs are planned but for the meanwhile this is the bare minimum:
 
 - Fork repo.
-- Install requirements via `pip install -r requirements.txt`
-- Install dev requirements via  `pip install -r dev-requirements.txt`
-- Run tests via `pytest -m "not online"`
+- Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and use Python 3.10 or newer.
+- From the repository root, install the project and its development dependencies with `uv sync --locked`.
+- Run tests with `uv run pytest -m "not online"`, like the regular CI test job.
 
 ## Tests
 
