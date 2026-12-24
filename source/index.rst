@@ -37,43 +37,70 @@ To use the CLI, run it with ``uvx`` without installing anything:
 See :ref:`installation` for more options (``uv tool install``, pip, homebrew, Docker with ``ghcr.io/liiight/notifiers``).
 
 
+.. _email-example:
+
 Basic Usage
 -----------
 
+Use the settings from your SMTP provider. This example uses STARTTLS on port 587. Replace the host, credentials, sender, and recipient with your own values.
+
+.. code-block:: bash
+
+    export NOTIFIERS_EMAIL_HOST=smtp.example.com
+    export NOTIFIERS_EMAIL_PORT=587
+    export NOTIFIERS_EMAIL_TLS=true
+    export NOTIFIERS_EMAIL_USERNAME=sender@example.com
+    export NOTIFIERS_EMAIL_PASSWORD=YOUR_SMTP_PASSWORD
+
 .. code-block:: python
 
-    >>> from notifiers import get_notifier
-    >>> pushover = get_notifier('pushover')
-    >>> pushover.required
-    {'required': ['user', 'message', 'token']}
-    >>> pushover.notify(user='foo', token='bar', message='test')
-    <Response,provider=Pushover,status=Success, errors=None>
+    >>> from notifiers import get_notifier, notify
+    >>> email = get_notifier('email')
+    >>> email.required
+    {'required': ['message', 'to']}
+    >>> addresses = {'from_': 'sender@example.com', 'to': 'recipient@example.com'}
+    >>> email.notify(message='Hello from Python', **addresses)
+    <Response,provider=Email,status=Success, errors=None>
+    >>> notify('email', message='Hello from Python', **addresses)
+    <Response,provider=Email,status=Success, errors=None>
 
 From CLI
 --------
 
-.. code-block:: console
+.. code-block:: bash
 
-    $ uvx notifiers pushover notify --user foo --token baz "This is so easy!"
+    uvx notifiers email notify --from sender@example.com --to recipient@example.com "Hello"
+
+Or, after ``uv tool install notifiers``:
+
+.. code-block:: bash
+
+    notifiers email notify --from sender@example.com --to recipient@example.com "Hello"
+
+Docker can use the same settings:
+
+.. code-block:: bash
+
+    docker run --rm \
+      -e NOTIFIERS_EMAIL_HOST -e NOTIFIERS_EMAIL_PORT -e NOTIFIERS_EMAIL_TLS \
+      -e NOTIFIERS_EMAIL_USERNAME -e NOTIFIERS_EMAIL_PASSWORD \
+      ghcr.io/liiight/notifiers email notify --from sender@example.com --to recipient@example.com "Hello"
 
 As a logger
 -----------
 
-Directly add to your existing stdlib logging:
+Send error notifications using the same SMTP settings:
 
 .. code-block:: python
 
     >>> import logging
     >>> from notifiers.logging import NotificationHandler
     >>> log = logging.getLogger(__name__)
-    >>> defaults = {
-    ...     'token': 'foo',
-    ...     'user': 'bar'
-    ... }
-    >>> hdlr = NotificationHandler('pushover', defaults=defaults)
-    >>> hdlr.setLevel(logging.ERROR)
-    >>> log.addHandler(hdlr)
-    >>> log.error('And just like that, you get notified about all your errors!')
+    >>> defaults = {'from_': 'sender@example.com', 'to': 'recipient@example.com'}
+    >>> handler = NotificationHandler('email', defaults=defaults)
+    >>> handler.setLevel(logging.ERROR)
+    >>> log.addHandler(handler)
+    >>> log.error('A background job failed')
 
 Documentation
 -------------

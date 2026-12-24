@@ -26,7 +26,8 @@ Run the CLI with ``uvx``, without installing anything:
 .. code-block:: console
 
     $ uvx notifiers --help
-    $ uvx notifiers pushover notify --user foo --token baz "Hello"
+
+See the :ref:`email example <email-example>` for a complete notification.
 
 Or install the ``notifiers`` command once, in its own isolated environment:
 
@@ -69,13 +70,8 @@ The CLI is also published as a Docker image on the
 .. code-block:: console
 
     $ docker run --rm ghcr.io/liiight/notifiers --version
-    $ docker run --rm ghcr.io/liiight/notifiers pushover notify --user foo --token baz "Hello"
 
-Environment variables and piped messages work as with the installed CLI:
-
-.. code-block:: console
-
-    $ echo "Hello" | docker run --rm -i -e NOTIFIERS_PUSHOVER_USER=foo -e NOTIFIERS_PUSHOVER_TOKEN=baz ghcr.io/liiight/notifiers pushover notify
+See the :ref:`email example <email-example>` for forwarding SMTP settings to the container.
 
 Image tags:
 
