@@ -77,6 +77,13 @@ export NOTIFIERS_EMAIL_PASSWORD=YOUR_SMTP_PASSWORD
 <Response,provider=Email,status=Success, errors=None>
 ```
 
+If you know the provider ahead of time, you can import its class directly.
+
+```python
+>>> from notifiers.providers import SMTP
+>>> email = SMTP()
+```
+
 # From CLI
 
 ```sh

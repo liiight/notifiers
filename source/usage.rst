@@ -15,7 +15,7 @@ Or import it directly:
 
 .. code-block:: python
 
-    >>> from notifiers.providers.pushover import Pushover
+    >>> from notifiers.providers import Pushover
     >>> pushover = Pushover()
 
 To send a notification invoke the :meth:`~notifiers.core.Provider.notify` method:

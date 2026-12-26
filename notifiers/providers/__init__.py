@@ -1,39 +1,57 @@
-from . import (
-    dingtalk,
-    email,
-    gmail,
-    icloud,
-    join,
-    mailgun,
-    notify,
-    pagerduty,
-    pushbullet,
-    pushover,
-    simplepush,
-    slack,
-    statuspage,
-    telegram,
-    twilio,
-    victorops,
-    zulip,
-)
+from .dingtalk import DingTalk
+from .email import SMTP
+from .gmail import Gmail
+from .icloud import iCloud
+from .join import Join
+from .mailgun import MailGun
+from .notify import Notify
+from .pagerduty import PagerDuty
+from .pushbullet import Pushbullet
+from .pushover import Pushover
+from .simplepush import SimplePush
+from .slack import Slack
+from .statuspage import Statuspage
+from .telegram import Telegram
+from .twilio import Twilio
+from .victorops import VictorOps
+from .zulip import Zulip
+
+__all__ = [
+    "SMTP",
+    "DingTalk",
+    "Gmail",
+    "Join",
+    "MailGun",
+    "Notify",
+    "PagerDuty",
+    "Pushbullet",
+    "Pushover",
+    "SimplePush",
+    "Slack",
+    "Statuspage",
+    "Telegram",
+    "Twilio",
+    "VictorOps",
+    "Zulip",
+    "iCloud",
+]
 
 _all_providers = {
-    "pushover": pushover.Pushover,
-    "simplepush": simplepush.SimplePush,
-    "slack": slack.Slack,
-    "email": email.SMTP,
-    "dingtalk": dingtalk.DingTalk,
-    "gmail": gmail.Gmail,
-    "icloud": icloud.iCloud,
-    "telegram": telegram.Telegram,
-    "pushbullet": pushbullet.Pushbullet,
-    "join": join.Join,
-    "zulip": zulip.Zulip,
-    "twilio": twilio.Twilio,
-    "pagerduty": pagerduty.PagerDuty,
-    "mailgun": mailgun.MailGun,
-    "statuspage": statuspage.Statuspage,
-    "victorops": victorops.VictorOps,
-    "notify": notify.Notify,
+    "pushover": Pushover,
+    "simplepush": SimplePush,
+    "slack": Slack,
+    "email": SMTP,
+    "dingtalk": DingTalk,
+    "gmail": Gmail,
+    "icloud": iCloud,
+    "telegram": Telegram,
+    "pushbullet": Pushbullet,
+    "join": Join,
+    "zulip": Zulip,
+    "twilio": Twilio,
+    "pagerduty": PagerDuty,
+    "mailgun": MailGun,
+    "statuspage": Statuspage,
+    "victorops": VictorOps,
+    "notify": Notify,
 }

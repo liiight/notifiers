@@ -4,7 +4,7 @@ import typing
 import pytest
 
 import notifiers
-from notifiers import notify
+from notifiers import notify, providers
 from notifiers.core import SUCCESS_STATUS, Provider, Response
 from notifiers.exceptions import (
     BadArguments,
@@ -81,6 +81,11 @@ class TestCore:
         p = notifiers.get_notifier("mock_provider")
         assert p
         assert isinstance(p, Provider)
+
+    @pytest.mark.parametrize("provider", providers._all_providers.values())
+    def test_builtin_provider_import(self, provider):
+        assert getattr(providers, provider.__name__) is provider
+        assert provider.__name__ in providers.__all__
 
     def test_all_providers(self, mock_provider, monkeypatch):
         """Test ``all_providers()`` helper function"""
