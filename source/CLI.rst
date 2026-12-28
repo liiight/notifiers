@@ -40,6 +40,7 @@ To view the main help just enter ``notifiers`` or ``notifiers --help``:
       telegram    Options for 'telegram'
       twilio      Options for 'twilio'
       victorops   Options for 'victorops'
+      wxpusher    Options for 'wxpusher'
       zulip       Options for 'zulip'
 
 To view all providers use the ``providers`` command like so:
@@ -47,7 +48,7 @@ To view all providers use the ``providers`` command like so:
 .. code-block:: console
 
     $ notifiers providers
-    pushover, simplepush, slack, email, dingtalk, gmail, icloud, telegram, pushbullet, join, zulip, twilio, pagerduty, mailgun, statuspage, victorops, notify
+    pushover, simplepush, slack, email, dingtalk, gmail, icloud, telegram, pushbullet, join, zulip, twilio, pagerduty, mailgun, statuspage, victorops, notify, wxpusher
 
 This will return all available provider names, including providers installed via the ``notifiers`` entry point.
 

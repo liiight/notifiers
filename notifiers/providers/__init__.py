@@ -14,6 +14,7 @@ from .statuspage import Statuspage
 from .telegram import Telegram
 from .twilio import Twilio
 from .victorops import VictorOps
+from .wxpusher import WxPusher
 from .zulip import Zulip
 
 __all__ = [
@@ -32,6 +33,7 @@ __all__ = [
     "Telegram",
     "Twilio",
     "VictorOps",
+    "WxPusher",
     "Zulip",
     "iCloud",
 ]
@@ -54,4 +56,5 @@ _all_providers = {
     "statuspage": Statuspage,
     "victorops": VictorOps,
     "notify": Notify,
+    "wxpusher": WxPusher,
 }

@@ -22,4 +22,5 @@ Providers
    telegram
    twilio
    victorops
+   wxpusher
    zulip
