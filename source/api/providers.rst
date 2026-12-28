@@ -70,4 +70,6 @@ API documentation for the different providers.
    :members:
    :undoc-members:
 
-
+.. automodule:: notifiers.providers.wxpusher
+   :members:
+   :undoc-members:
