@@ -12,6 +12,7 @@ Providers
    icloud
    join
    mailgun
+   mailkite
    notify
    pagerduty
    pushbullet

@@ -4,6 +4,7 @@ from .gmail import Gmail
 from .icloud import iCloud
 from .join import Join
 from .mailgun import MailGun
+from .mailkite import MailKite
 from .notify import Notify
 from .pagerduty import PagerDuty
 from .pushbullet import Pushbullet
@@ -22,6 +23,7 @@ __all__ = [
     "Gmail",
     "Join",
     "MailGun",
+    "MailKite",
     "Notify",
     "PagerDuty",
     "Pushbullet",
@@ -51,6 +53,7 @@ _all_providers = {
     "twilio": Twilio,
     "pagerduty": PagerDuty,
     "mailgun": MailGun,
+    "mailkite": MailKite,
     "statuspage": Statuspage,
     "victorops": VictorOps,
     "notify": Notify,
