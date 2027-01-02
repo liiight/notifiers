@@ -54,6 +54,10 @@ API documentation for the different providers.
    :members:
    :undoc-members:
 
+.. automodule:: notifiers.providers.mailkite
+   :members:
+   :undoc-members:
+
 .. automodule:: notifiers.providers.statuspage
    :members:
    :undoc-members:
